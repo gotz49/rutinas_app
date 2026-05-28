@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rutina">
+<meta name="theme-color" content="#0A0908">
+<title>Rutina</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="top-header">
+    <div class="header-row">
+      <div class="header-titles">
+        <span class="label" id="weekLabel">Semana actual</span>
+        <h1 class="title" id="dayTitle">—</h1>
+      </div>
+      <div class="header-actions">
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Menú">⋯</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="view-tabs" id="viewTabs" style="display:none">
+    <button class="view-tab active" data-view="actual" onclick="switchView('actual')">ESTA SEMANA</button>
+    <button class="view-tab" data-view="anterior" onclick="switchView('anterior')">ANTERIOR</button>
+  </nav>
+
+  <nav class="day-tabs" id="dayTabs"></nav>
+
+  <div class="onerm-panel" id="onermPanel">
+    <div class="onerm-header" onclick="toggleOneRm()">
+      <div class="left">
+        <h2>1RM</h2>
+        <span class="count" id="onermCount"></span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="onerm-body">
+      <div class="onerm-table" id="onermTable"></div>
+    </div>
+  </div>
+
+  <div id="exercisesContainer"></div>
+
+  <div id="emptyState" class="empty-state" style="display:none">
+    <div class="empty-icon">📭</div>
+    <p class="empty-title">No hay rutina cargada</p>
+    <p class="empty-subtitle">Reenviá los mensajes del entrenador al bot,<br>o usá <strong>Pegar mensaje</strong> en el menú ⋯</p>
+  </div>
+</div>
+
+<!-- TIMER fijo abajo -->
+<div class="timer-bar">
+  <div class="timer-inner">
+    <div class="timer-display" id="timerDisplay" onclick="toggleTimer()">01:30</div>
+    <div class="timer-controls">
+      <button class="t-btn" onclick="adjustTimer(-15)">-15</button>
+      <button class="t-btn" onclick="adjustTimer(15)">+15</button>
+      <button class="t-btn primary" onclick="resetTimer()">RST</button>
+    </div>
+  </div>
+  <div class="timer-hint">Tap en el tiempo para iniciar/pausar</div>
+</div>
+
+<!-- MENU overlay -->
+<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()">
+  <div class="menu" onclick="event.stopPropagation()">
+    <button class="menu-item" onclick="openPasteModal()">
+      <span class="menu-icon">📥</span><span>Pegar mensaje</span>
+    </button>
+    <button class="menu-item" onclick="exportFeedback()">
+      <span class="menu-icon">📤</span><span>Exportar feedback</span>
+    </button>
+    <button class="menu-item" onclick="confirmNuevaSemana()">
+      <span class="menu-icon">🆕</span><span>Nueva semana</span>
+    </button>
+  </div>
+</div>
+
+<!-- PASTE modal -->
+<div class="modal-overlay" id="pasteModal" onclick="closePasteModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h3>Pegar mensaje del entrenador</h3>
+    <p class="modal-sub">Pegá uno o varios mensajes (separados por línea en blanco).</p>
+    <textarea id="pasteText" placeholder="📌 __DIA 1__ / __LUNES__&#10;..." rows="10"></textarea>
+    <div class="modal-actions">
+      <button class="t-btn" onclick="closePasteModal()">Cancelar</button>
+      <button class="t-btn primary" onclick="submitPaste()">Procesar</button>
+    </div>
+    <div class="modal-result" id="pasteResult"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
